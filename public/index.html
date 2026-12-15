@@ -130,6 +130,10 @@ html.js .portrait:not(.in) img{clip-path:inset(100% 0 0 0);transform:scale(1.25)
 .about-text .w{opacity:1;transition:opacity .4s, color .4s}
 html.js .about-text .w:not(.lit){opacity:.14}
 .about-text .w.hl.lit{color:var(--acc);font-family:var(--serif);font-style:italic}
+.facts{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--line);max-width:64ch}
+.facts div{display:grid;grid-template-columns:8.5em 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.facts dt{color:var(--mute)}
+@media(max-width:600px){.facts div{grid-template-columns:1fr;gap:2px}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(60px,8vw,120px);border-top:1px solid var(--line)}
 .stat{padding:28px 20px 0 0;border-right:1px solid var(--line)}.stat:last-child{border:0}
 .stat b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;display:block}
@@ -338,7 +342,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div class="sec-head"><p class="eyebrow">(01) — About</p></div>
     <div class="about-grid">
       <figure class="portrait rv" data-cursor="Hi!" data-tilt><img id="photo" alt="" width="900" height="900" loading="lazy"><figcaption class="eyebrow" id="photo-cap"></figcaption></figure>
-      <p class="about-text" id="about-text"></p>
+      <div><p class="about-text" id="about-text"></p><dl class="facts rv" id="facts"></dl></div>
     </div>
     <div class="stats" id="stats"></div>
   </section>
@@ -405,7 +409,18 @@ const D = {
   email: "abir.sarkar.032004@gmail.com",
   bio: "Abir Sarkar is a Software Development Engineer and M.Tech student in Information System Security Engineering at NIT Jamshedpur (graduating May 2027). He builds full-stack and AI products end to end: AURA (an AI code editor that runs in the browser), PR Sentinel (an AI agent that reviews GitHub pull requests), DevPulse (real-time incident management), TicketBay (event ticketing on Cloudflare) and a secure learning platform with payments.",
   // words wrapped in *stars* glow in the accent colour
-  about: "I'm a *full-stack* engineer who ships products end to end: an *AI* code editor that runs in your browser, an *agent* that reviews pull requests, real-time incident tooling and ticketing on the edge. I'm studying security engineering at NIT Jamshedpur, so everything I build is *fast*, safe and made to last.",
+  about: "I'm a *full-stack* software engineer who takes a product from idea to production: the database, the API, the interface and the deploy. I've shipped five, including an *AI* code editor that runs in the browser and an *agent* that reviews GitHub pull requests. I'm finishing an M.Tech in *security* engineering at NIT Jamshedpur, so sign-in, access control and rate limits are in my first draft, not added later.",
+  // the "at a glance" rows under the About text: what a recruiter scans for
+  facts: [
+    ["What I do", "Build web products and AI features end to end, then deploy and run them on Cloudflare, Vercel and Railway."],
+    ["Core stack", "TypeScript, React, Next.js, Node.js, Express, FastAPI, PostgreSQL, Redis, MongoDB, Prisma, Docker, Cloudflare Workers."],
+    ["AI", "Tool-calling agents with Gemini, retrieval with pgvector, LangChain and LangGraph, inline code completions, local models with Ollama."],
+    ["Security", "Signed webhooks, JWT with refresh tokens, OAuth 2.0, role-based access, rate limiting and audit trails."],
+    ["Hard problems solved", "Live multi-user editing with Yjs CRDTs, seat booking that can't double-sell, and a review agent that checks its own findings for false positives."],
+    ["Fundamentals", "Data structures and algorithms in C++, applied cryptography (a CAST5 cipher in Python), databases and networks."],
+    ["Education", "M.Tech, Information System Security Engineering, NIT Jamshedpur (May 2027). B.Tech, Computer Science, CGPA 8.33 (2025)."],
+    ["Looking for", "Software Development Engineer roles and internships. Based in Kolkata, India."],
+  ],
   stats: [["5","","Products shipped"],["4","","Live deployments"],["22","","Public GitHub repos"],["40","%","First-load JS cut on AURA"]],
   skills: ["C++","TypeScript","React","Next.js","Node.js","PostgreSQL","MongoDB","Redis","Prisma","LangChain","Docker","Cloudflare Workers"],
   skillsDetail: "Languages: C++, C, JavaScript (ES6+), TypeScript, Python, SQL\nFrontend: React, Next.js, Tailwind CSS, Redux Toolkit, Zustand, React Query, Monaco Editor\nBackend: Node.js, Express, Fastify, REST, JWT, OAuth 2.0, Auth.js, RBAC\nDatabases: MongoDB, PostgreSQL, Redis, NeonDB, Prisma, Drizzle, Mongoose\nAI: LangChain, Ollama, CodeLlama, TensorFlow.js, local LLMs\nTools: Git, Docker, Cloudflare Workers, WebContainers, Vitest, Supertest, Stripe, Razorpay",
@@ -606,6 +621,7 @@ $('#hero-title').innerHTML = D.heroLines.map(l=>`<span class="line"><span>${l}</
 $('#hero-status').textContent = D.status;
 $('#mq').innerHTML = [...D.skills,...D.skills].map(s=>`<span>${s}</span>`).join('');
 $('#photo').src = D.photo; $('#photo').alt = `Portrait of ${D.name}`; $('#photo-cap').textContent = `${D.name} — ${D.location}`;
+$('#facts').innerHTML = D.facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 $('#about-text').innerHTML = D.about.split(' ').map(w=>{const hl=/^\*.*\*[.,!?—]*$/.test(w); return `<span class="w${hl?' hl':''}">${w.replace(/\*/g,'')}</span>`}).join(' ');
 $('#stats').innerHTML = D.stats.map(([n,s,l])=>`<div class="stat rv" data-tilt><b><span class="cnt" data-n="${n}">0</span><sup>${s}</sup></b><span class="eyebrow">${l}</span></div>`).join('');
 $('#work-count').textContent = String(D.projects.length).padStart(2,'0');
