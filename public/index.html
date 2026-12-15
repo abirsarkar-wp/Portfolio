@@ -568,12 +568,20 @@ const S = {
     try{ localStorage.setItem('sound', on ? '1' : '0'); }catch{}
     sndUI(on);
   },
-  toggle(){ this.set($('#snd').getAttribute('aria-pressed') !== 'true'); }
+  toggle(){ this.set(!this.on); }
 };
 function sndUI(on){ const b = $('#snd'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'on' : 'off'; }
 $('#snd').addEventListener('click',()=>S.toggle());
 // sound is on unless the visitor turned it off; it starts at the first click or key, since browsers only start audio after a gesture
-try{ if(localStorage.getItem('sound') !== '0'){ sndUI(true); const go = e => { if(!S.on && !e.target.closest?.('#snd')) S.set(true); }; addEventListener('pointerdown', go, {once:true}); addEventListener('keydown', go, {once:true}); } }catch{}
+// pointerdown doesn't count as a gesture on touch screens, so listen to the events that do and retry until audio runs
+try{ if(localStorage.getItem('sound') !== '0'){ sndUI(true);
+  const ev = ['pointerup','touchend','keydown','click'];
+  const go = e => {
+    if(S.ctx?.state === 'running') return ev.forEach(t => removeEventListener(t, go, true));
+    if(e.target.closest?.('#snd')) return; // the button's own click starts it via toggle(), since S.on is still false
+    S.on ? S.ctx.resume() : S.set(true);
+  };
+  ev.forEach(t => addEventListener(t, go, true)); } }catch{}
 document.addEventListener('visibilitychange', () => { try{ if(S.ctx) document.hidden ? S.ctx.suspend() : S.on && S.ctx.resume(); }catch{} });
 
 /* ---------- loader → reveal ---------- */
