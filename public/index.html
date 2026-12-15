@@ -6,36 +6,53 @@
 <title>Abir Sarkar — Software Development Engineer</title>
 <meta name="description" content="Abir Sarkar, software development engineer building AI developer tools and secure, real-time web products.">
 <meta name="theme-color" content="#f4f5f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f5c518%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%2315161a%22%3EA%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://abir-portfolio.event-booking-api.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abir Sarkar, software development engineer">
+<meta property="og:description" content="AI developer tools and secure, real-time web products. M.Tech in security engineering at NIT Jamshedpur.">
+<meta property="og:url" content="https://abir-portfolio.event-booking-api.workers.dev/">
+<meta property="og:image" content="https://abir-portfolio.event-booking-api.workers.dev/abir.jpg">
+<meta property="og:image:width" content="700">
+<meta property="og:image:height" content="700">
+<meta property="og:image:alt" content="Portrait of Abir Sarkar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Abir Sarkar, software development engineer">
+<meta name="twitter:image" content="https://abir-portfolio.event-booking-api.workers.dev/abir.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
 <style>
-:root{--bg:#f4f5f7;--paper:#ffffff;--fg:#15161a;--ink2:#43464e;--mute:#656973;--acc:#4b3bff;--acc-ink:#3a2bd9;--line:rgba(23,22,26,.13);--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.18,1);
-  --serif:'Newsreader',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--gut:clamp(20px,4vw,64px)}
+:root{--bg:#f4f5f7;--paper:#ffffff;--fg:#15161a;--ink2:#43464e;--mute:#5f646d;--taxi:#f5c518;--red:#c8322a;--steel:#3d4752;--acc:var(--red);--acc-ink:#a8261f;--line:rgba(23,22,26,.13);--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.18,1);
+  --serif:'Newsreader',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--gut:clamp(20px,5vw,96px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
 html{scrollbar-color:#b4b7bf var(--bg)}
 body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;caret-color:var(--acc)}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--acc);color:#fff}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+::selection{background:var(--taxi);color:var(--fg)}
+::-moz-selection{background:var(--taxi);color:var(--fg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
 .wrap{padding-inline:var(--gut)}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.12em}
 .ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--line);transition:text-decoration-color .3s}
 .ul:hover{text-decoration-color:currentColor}
-h2{font:400 clamp(40px,5vw,64px)/1 var(--serif);letter-spacing:-.015em;margin-bottom:clamp(32px,4vw,56px)}
+h2{font:400 clamp(44px,5.4vw,72px)/1 var(--serif);letter-spacing:-.015em;margin-bottom:clamp(32px,4vw,56px)}
 section{padding-block:clamp(80px,10vw,150px)}
 
+.skip{position:fixed;left:var(--gut);top:-60px;z-index:100;background:var(--taxi);color:var(--fg);padding:10px 16px;border-radius:6px;font-weight:500}
+.skip:focus{top:12px}
 /* nav */
+.logo,.nav-links a,.snd,.copy,footer a,.contact-row a{display:inline-flex;align-items:center;min-height:44px}
 nav{position:fixed;inset:0 0 auto;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:16px var(--gut);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.stuck{border-color:var(--line)}
 .logo{font:400 24px/1 var(--serif)}
 .nav-links{display:flex;gap:26px;align-items:center;font-size:15px}
 .nav-links a:hover{color:var(--acc-ink)}
 .snd{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-width:84px;transition:color .3s,border-color .3s}
-.snd[aria-pressed="true"]{color:var(--acc-ink);border-color:var(--acc)}
+.snd[aria-pressed="true"]{color:var(--fg);background:var(--taxi);border-color:var(--taxi)}
 @media(max-width:720px){.nav-links .hide-sm{display:none}}
 
 /* hero */
@@ -43,51 +60,49 @@ nav.stuck{border-color:var(--line)}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px clamp(40px,6vw,80px)}
 .hero h1{font:400 clamp(60px,8.5vw,96px)/.95 var(--serif);letter-spacing:-.02em}
 .line{display:block;overflow:hidden;padding-bottom:.08em;perspective:900px}
-.line>span{display:inline-block;transform:translateY(105%) rotateX(-80deg);transform-origin:50% 100%;transition:transform 1.4s var(--out)}
-.ready .line>span{transform:none}
-.lead{font-size:clamp(20px,1.9vw,25px);line-height:1.45;color:var(--ink2);max-width:31ch;margin-top:24px;opacity:0;transition:opacity 1.2s var(--out) .35s}
-.ready .lead,.ready .hero-foot{opacity:1}
-.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:40px;opacity:0;transition:opacity 1.2s var(--out) .5s}
+.line>span{display:inline-block;transform-origin:50% 100%}
+.hero .line>span{animation:rise-line 1.4s var(--out) .1s both}
+@keyframes rise-line{from{transform:translateY(105%) rotateX(-80deg)}}
+.lead{font-size:clamp(20px,1.9vw,25px);line-height:1.45;color:var(--ink2);max-width:31ch;margin-top:24px;animation:fade-in 1.2s var(--out) .35s both}
+@keyframes fade-in{from{opacity:0}}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:40px;animation:fade-in 1.2s var(--out) .5s both}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:500;font-size:15px;transition:background .3s}
-.btn:hover{background:var(--acc)}
+.btn:hover{background:var(--taxi);color:var(--fg)}
 .status{font-size:15px;color:var(--mute)}.status b{font-weight:500;color:var(--fg)}
-.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f9d55;margin-right:8px;vertical-align:1px}
+.status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--taxi);box-shadow:inset 0 0 0 1.5px var(--fg);margin-right:8px;vertical-align:1px}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.about-grid>div{grid-column:1/8}.portrait{grid-column:8/13;grid-row:1}
 .portrait img{display:block;width:100%;height:auto;border-radius:6px;background:#e9e7e8}
-.portrait figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 .prose p{font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:58ch;color:var(--ink2)}
 .prose p+p{margin-top:1em}
 .focus{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
-.focus div{display:grid;grid-template-columns:minmax(160px,15rem) 1fr;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.focus div{padding:22px 0;border-bottom:1px solid var(--line)}
 .focus dt{font:400 26px/1.15 var(--serif)}
-.focus dd{color:var(--ink2);max-width:60ch}
-.focus small{display:block;margin-top:8px;font:13px/1.5 var(--mono);color:var(--mute)}
-@media(max-width:760px){.about-grid,.focus div{grid-template-columns:1fr}.portrait{max-width:300px}}
+.focus dd{color:var(--ink2);max-width:60ch;margin-top:6px}
+.focus small{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.about-grid>div,.portrait{grid-column:1/-1}.portrait{grid-row:auto;max-width:340px;margin-top:40px}}
 
 /* work: stacked cards */
 .stack{display:flex;flex-direction:column;gap:6vh}
-.card{position:sticky;top:12vh;height:min(76vh,680px);border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 2px rgba(23,22,26,.05),0 24px 48px -32px rgba(23,22,26,.28);display:grid;grid-template-columns:1fr 1.3fr;overflow:hidden;transform-origin:50% 0;will-change:transform;cursor:pointer}
+.card{position:sticky;top:12vh;height:min(76vh,680px);border-radius:3px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;overflow:hidden;transform-origin:50% 0;will-change:transform;cursor:pointer}
 .c-info{padding:clamp(24px,3.2vw,52px);display:flex;flex-direction:column;min-width:0}
 .c-top{font-size:14px;color:var(--mute)}
-.c-title{font:400 clamp(44px,5vw,72px)/.95 var(--serif);letter-spacing:-.02em;margin-top:auto}
+.c-title{font:400 clamp(32px,3.6vw,52px)/1 var(--serif);letter-spacing:-.02em;margin-top:auto}
 .c-short{font-size:clamp(17px,1.3vw,20px);color:var(--ink2);margin-top:14px;max-width:30ch}
-.c-metric{margin-top:18px;font:14px/1.4 var(--mono);color:var(--mute)}
+.c-metric{margin-top:18px;font-size:15px;color:var(--mute)}
 .c-open{margin-top:28px;display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;align-self:flex-start}
-.c-open .ic{transition:transform .5s var(--out)}
-.card:hover .c-open .ic{transform:translateX(4px)}
-.c-viz{position:relative;background:linear-gradient(150deg,var(--k1),var(--k2));display:grid;place-items:center;padding:clamp(18px,3vw,52px);overflow:hidden;perspective:1400px}
-.c-viz .win{transform:rotateY(-12deg) rotateX(5deg);transition:transform 1s var(--out)}
-.card:hover .c-viz .win{transform:rotateY(-4deg) rotateX(2deg) translateZ(30px)}
-@media(max-width:900px){.card{grid-template-columns:1fr;grid-template-rows:auto 300px;height:auto;top:9vh}.c-title{margin-top:22px}}
+.c-open{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:var(--line);transition:text-decoration-color .3s}
+.card:hover .c-open{text-decoration-color:currentColor}
+.c-viz{position:relative;background:var(--k1);display:grid;place-items:center;padding:clamp(18px,3vw,52px);overflow:hidden;perspective:1400px}
+@media(max-width:900px){.card{position:relative;top:auto;grid-template-columns:1fr;grid-template-rows:auto 300px;height:auto}.c-title{margin-top:22px}}
 
 /* product mock windows (illustrations, except TicketBay's real screenshot) */
-.win{width:100%;max-width:600px;border-radius:12px;background:#11131a;color:#d7dae3;box-shadow:0 30px 60px -28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font:12.5px/1.65 var(--mono);text-align:left;position:relative;z-index:1}
+.win{width:100%;max-width:600px;border-radius:8px;background:#11131a;color:#d7dae3;box-shadow:0 30px 60px -28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font:12.5px/1.65 var(--mono);text-align:left;position:relative;z-index:1}
 .win.light{background:#fff;color:#24292f}
 .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);font:500 11.5px var(--sans);color:#8b90a0}
 .win.light .bar{background:#f6f8fa;border-color:#d8dee4;color:#57606a}
-.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840;margin-right:8px}
 .code{padding:16px 18px}.code p{white-space:pre}
 .k{color:#c792ea}.f{color:#82aaff}.n{color:#f78c6c}.t{color:#ff6a8a}
 .ghost{color:#5f6475;font-style:italic;overflow:hidden;width:0;animation:type 3.2s steps(34) infinite}
@@ -97,11 +112,11 @@ nav.stuck{border-color:var(--line)}
 .caret{display:inline-block;width:7px;height:14px;background:#8be9a8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .aichat{position:absolute;right:14px;bottom:52px;width:46%;background:#1b1e28;border:1px solid #2b3040;border-radius:10px;padding:10px 12px;font:12px/1.45 var(--sans);color:#c9cde0}
-.aichat b{color:#a5b4ff;font-weight:500}
+.aichat b{color:#f5c518;font-weight:500}
 .diff{font-size:12px;border-bottom:1px solid #d8dee4}.diff p{padding:3px 16px;white-space:pre}
 .del{background:#ffebe9;color:#82071e}.add{background:#dafbe1;color:#116329}
 .cmt{display:flex;gap:10px;padding:14px 16px;font:13px/1.5 var(--sans)}
-.cmt .av{flex:none;width:30px;height:30px;border-radius:50%;background:#e8590c;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.cmt .av{flex:none;width:30px;height:30px;border-radius:50%;background:#c8322a;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
 .sev{display:inline-block;font-size:11px;font-weight:600;color:#cf222e;background:#ffebe9;border:1px solid #ffcecb;padding:1px 8px;border-radius:999px;margin-left:6px}
 .cmt code{background:#eff1f3;padding:1px 5px;border-radius:4px;font:12px var(--mono)}
 .fixbtn{display:inline-block;margin-top:8px;font-size:12px;padding:4px 10px;border-radius:6px;background:#1f883d;color:#fff}
@@ -109,7 +124,7 @@ nav.stuck{border-color:var(--line)}
 .cols h6{font:600 10px var(--sans);letter-spacing:.08em;color:#8b90a0;margin-bottom:8px}
 .inc{background:#1b1e28;border:1px solid #2b3040;border-radius:8px;padding:9px 10px;margin-bottom:8px}
 .inc em{display:block;font-style:normal;font-size:10.5px;color:#8b90a0;margin-top:4px}
-.inc.live{border-color:#10b981}
+.inc.live{border-color:#f5c518}
 .ppl{display:flex;align-items:center;gap:6px;padding:0 14px 14px;font:11.5px var(--sans);color:#8b90a0}
 .ppl b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;color:#fff;margin-right:-10px;border:2px solid #11131a}
 .shot img{display:block;width:100%;height:auto}
@@ -118,8 +133,8 @@ nav.stuck{border-color:var(--line)}
 
 /* more on GitHub */
 .more{margin-top:clamp(64px,8vw,110px)}
-.more h3{font:500 18px/1.3 var(--sans);margin-bottom:14px}
-.more-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:1px solid var(--line)}
+.more h3{font:400 clamp(32px,3.6vw,52px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:20px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
 .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);transition:color .3s}
 .mrow b{font:400 24px/1.2 var(--serif)}
 .mrow span{font-size:14px;color:var(--mute);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
@@ -131,20 +146,20 @@ nav.stuck{border-color:var(--line)}
 .modal.open{clip-path:circle(150% at var(--mx,50%) var(--my,50%));visibility:visible}
 .modal.closing{visibility:visible}
 .m-in{padding:clamp(88px,9vw,130px) var(--gut) 72px;max-width:1240px;margin:0 auto}
-.modal h3{font:400 clamp(56px,8vw,96px)/.95 var(--serif);letter-spacing:-.02em}
+.modal .m-title{font:400 clamp(52px,7.5vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin:0}
 .m-meta{color:var(--mute);margin-top:14px}
-.m-hero{min-height:clamp(280px,38vw,520px);border-radius:14px;margin:40px 0 56px;display:grid;place-items:center;padding:clamp(20px,5vw,72px);perspective:1400px}
-.m-hero .win{max-width:820px;font-size:14px;transform:rotateX(6deg);animation:rise 1.2s var(--out) .3s both}
-@keyframes rise{from{transform:rotateX(30deg) translateY(60px);opacity:0}}
+.m-hero{min-height:clamp(280px,38vw,520px);border-radius:3px;margin:40px 0 56px;display:grid;place-items:center;padding:clamp(20px,5vw,72px);perspective:1400px}
+.m-hero .win{max-width:820px;font-size:14px;animation:rise 1s var(--out) .3s both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
 .m-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
-.m-grid h4{font:500 15px/1.4 var(--sans);color:var(--mute)}
+.m-grid h3{font:500 15px/1.4 var(--sans);color:var(--mute)}
 .m-desc{font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:60ch}
 .m-hl{list-style:none;max-width:68ch}.m-hl li{padding:12px 0;border-bottom:1px solid var(--line)}.m-hl li:first-child{padding-top:0}
-.m-stack{font:14px/1.7 var(--mono);color:var(--ink2);max-width:68ch}
+.m-stack{color:var(--ink2);max-width:68ch}
 .m-links{display:flex;gap:10px;flex-wrap:wrap}
 .m-close{position:fixed;top:18px;right:var(--gut);width:48px;height:48px;border-radius:50%;background:var(--fg);color:#fff;z-index:2;display:grid;place-items:center;font-size:18px}
-.modal .line>span{transition-delay:.3s}.modal.open .line>span{transform:none}
-@media(max-width:760px){.m-grid{grid-template-columns:1fr}.m-grid h4{margin-top:12px}}
+.modal .line>span{transform:translateY(105%);transition:transform 1.2s var(--out) .3s}.modal.open .line>span{transform:none}
+@media(max-width:760px){.m-grid{grid-template-columns:1fr}.m-grid h3{margin-top:12px}}
 
 /* education */
 .xrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 9.5rem;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -161,13 +176,13 @@ a.xrow{transition:color .3s}a.xrow:hover{color:var(--acc-ink)}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;font-size:15px}
 .copy{border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:border-color .3s}.copy:hover{border-color:var(--fg)}
 .contact-row a{display:inline-flex;align-items:center;gap:6px}
-footer{display:flex;justify-content:flex-start;gap:12px 32px;flex-wrap:wrap;padding:24px var(--gut);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer{display:flex;align-items:center;justify-content:flex-start;gap:12px 32px;flex-wrap:wrap;padding:24px var(--gut);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{display:inline-flex;gap:6px;align-items:center}
 
 /* chat */
 .chat-fab{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:75;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:500;font-size:15px;box-shadow:0 10px 30px -12px rgba(23,22,26,.5);transition:background .3s}
-.chat-fab:hover{background:var(--acc)}
-.chat{position:fixed;right:clamp(16px,3vw,32px);bottom:calc(clamp(16px,3vw,32px) + 64px);z-index:75;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100svh - 130px));background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 4px rgba(23,22,26,.06),0 30px 60px -30px rgba(23,22,26,.35);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transform-origin:100% 100%;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:transform .45s var(--out),opacity .25s}
+.chat-fab:hover{background:var(--taxi);color:var(--fg)}
+.chat{position:fixed;right:clamp(16px,3vw,32px);bottom:calc(clamp(16px,3vw,32px) + 64px);z-index:75;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100svh - 130px));background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 4px rgba(23,22,26,.06),0 30px 60px -30px rgba(23,22,26,.35);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;transform-origin:100% 100%;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:transform .45s var(--out),opacity .25s}
 .chat.open{transform:none;opacity:1;pointer-events:auto}
 .c-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .c-av{width:36px;height:36px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:400 16px var(--serif)}
@@ -184,17 +199,20 @@ footer a{display:inline-flex;gap:6px;align-items:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
 .chips button{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;transition:border-color .3s}
 .chips button:hover{border-color:var(--fg)}
-.c-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c-form{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.c-label{width:100%;font-size:13px;color:var(--mute);padding-left:4px}
 .c-form input{flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--fg);font:inherit;font-size:15px;outline:none;transition:border-color .3s}
-.c-form input:focus{border-color:var(--acc)}
+.c-form input:focus{border-color:var(--fg)}
 .c-form button{width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:17px}
 @media(max-width:600px){.chat-fab{padding:15px}.chat-fab span{display:none}.chat-fab .ic{font-size:18px}}
+@media(max-width:600px){.win{font-size:10px}.aichat{display:none}.code p,.api p,.diff p{white-space:pre-wrap;overflow-wrap:anywhere}.ghost{animation:none;width:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<canvas id="three" aria-hidden="true"></canvas>
-
+<header class="nav">
+<a class="skip" href="#work">Skip to the work</a>
 <nav>
   <a href="#top" class="logo">Abir Sarkar</a>
   <div class="nav-links">
@@ -205,14 +223,16 @@ footer a{display:inline-flex;gap:6px;align-items:center}
     <button class="snd" id="snd" aria-pressed="false">Sound off</button>
   </div>
 </nav>
+</header>
 
 <main id="top">
+  <canvas id="three" aria-hidden="true"></canvas>
   <header class="hero wrap">
     <h1 id="hero-title"></h1>
     <p class="lead" id="lead"></p>
     <div class="hero-foot">
-      <a class="btn" href="#work">See the work <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <p class="status"><i aria-hidden="true"></i><b id="hero-status"></b> · <span id="where"></span></p>
+      <a class="btn" href="#work">See the work</a>
+      <p class="status"><i aria-hidden="true"></i><b id="hero-status"></b>, <span id="where"></span></p>
     </div>
   </header>
 
@@ -225,11 +245,11 @@ footer a{display:inline-flex;gap:6px;align-items:center}
   <section id="about" class="wrap">
     <h2>About</h2>
     <div class="about-grid">
-      <figure class="portrait"><img id="photo" src="abir.jpg" alt="Portrait of Abir Sarkar" width="900" height="900" loading="lazy"><figcaption id="photo-cap"></figcaption></figure>
       <div>
         <div class="prose" id="about-text"></div>
         <dl class="focus" id="focus"></dl>
       </div>
+      <figure class="portrait"><img id="photo" src="abir.jpg" alt="Portrait of Abir Sarkar" width="700" height="700" loading="lazy"></figure>
     </div>
   </section>
 
@@ -246,7 +266,7 @@ footer a{display:inline-flex;gap:6px;align-items:center}
   </section>
 </main>
 
-<footer><span id="foot-name"></span><span id="foot-loc"></span><a href="#top">Back to top <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a></footer>
+<footer class="closing"><span id="foot-name"></span><span id="foot-loc"></span><a href="#top">Back to top</a></footer>
 
 <div class="modal" id="modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="m-title">
   <button class="m-close" id="m-close" aria-label="Close project"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
@@ -255,10 +275,10 @@ footer a{display:inline-flex;gap:6px;align-items:center}
 
 <button class="chat-fab" id="chat-fab" aria-label="Chat with Abir's assistant" aria-expanded="false" aria-controls="chat"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span>Ask about Abir</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Chat assistant">
-  <div class="c-head"><div class="c-av" aria-hidden="true">A</div><div><b id="c-name"></b><small>AI assistant · answers from Abir's profile</small></div></div>
+  <div class="c-head"><div class="c-av" aria-hidden="true">A</div><div><b id="c-name"></b><small>Answers from Abir's profile</small></div></div>
   <div class="c-body" id="c-body" aria-live="polite" data-lenis-prevent></div>
   <div class="chips" id="chips"></div>
-  <form class="c-form" id="c-form"><input id="c-in" placeholder="Ask about projects, skills, education…" autocomplete="off" aria-label="Message"><button aria-label="Send"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></form>
+  <form class="c-form" id="c-form"><label class="c-label" for="c-in">Your question</label><input id="c-in" placeholder="Ask about projects, skills, education…" autocomplete="off" aria-label="Message"><button aria-label="Send"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></form>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -282,36 +302,36 @@ const D = {
           "I'm studying security engineering at NIT Jamshedpur, so the parts nobody sees get the same care as the interface: signed webhooks, role-based access, rate limits and audit trails."],
   skillsDetail: "Languages: C++, C, JavaScript (ES6+), TypeScript, Python, SQL\nFrontend: React, Next.js, Tailwind CSS, Redux Toolkit, Zustand, React Query, Monaco Editor\nBackend: Node.js, Express, Fastify, REST, JWT, OAuth 2.0, Auth.js, RBAC\nDatabases: MongoDB, PostgreSQL, Redis, NeonDB, Prisma, Drizzle, Mongoose\nAI: LangChain, Ollama, CodeLlama, TensorFlow.js, local LLMs\nTools: Git, Docker, Cloudflare Workers, WebContainers, Vitest, Supertest, Stripe, Razorpay",
   projects: [
-    {title:"AURA", year:2026, tags:"AI · Browser IDE", viz:"editor", metric:"−40% first-load JS",
+    {title:"AURA", year:2026, tags:"AI browser IDE", viz:"editor", metric:"−40% first-load JS",
      short:"an AI-powered code editor that runs entirely in the browser",
      desc:"A browser IDE where you pick one of 6 starter stacks (React, Next.js, Vue, Angular, Express, Hono) and it installs npm packages and runs a real dev server inside the tab, through StackBlitz WebContainers. An AI assistant writes inline \"ghost text\" completions and answers questions about the open file.",
      highlights:["Cut first-load JavaScript by 40% (340 kB to 204 kB) by lazy-loading the chat and preloading Monaco in parallel","LLM completions and chat, capped at 1 in-flight request and 30 requests/min per user with Cloudflare rate limiting","Google and GitHub sign-in with Auth.js on a 6-model Prisma schema in Neon Postgres","GitHub repo import (up to 300 files / 3 MB) with automatic stack detection","Keyboard-first, VS Code-style UI with a fuzzy command palette, deployed to Cloudflare Workers with CI"],
      stack:"Next.js 15, React 19, TypeScript, Tailwind CSS, Monaco Editor, WebContainers, Auth.js, Prisma, PostgreSQL (Neon), Cloudflare Workers",
-     links:[{label:"Live demo",url:"https://aura.event-booking-api.workers.dev"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/AURA-AI-Powered-Browser-Code-Editor"}], c:["#4b3bff","#22d3ee"]},
-    {title:"PR Sentinel", year:2026, tags:"AI agent · Developer tools", viz:"review", metric:"Gemini tool-calling agent",
+     links:[{label:"Live demo",url:"https://aura.event-booking-api.workers.dev"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/AURA-AI-Powered-Browser-Code-Editor"}], c:["#15161a"]},
+    {title:"PR Sentinel", year:2026, tags:"AI code-review agent", viz:"review", metric:"Gemini tool-calling agent",
      short:"an AI agent that reviews GitHub pull requests and comments inline",
      desc:"PR Sentinel reviews GitHub pull requests for bugs, security issues, performance problems and missing tests. When a PR opens, it pulls relevant code from the repository, lets a tool-calling Gemini agent analyse the change, validates the findings and posts them as review comments on GitHub.",
      highlights:["Signed GitHub webhooks (HMAC-SHA256) trigger a FastAPI pipeline with short-lived, installation-scoped GitHub App tokens","Repositories are indexed with Voyage code embeddings and searched with pgvector","The agent can read files, search code and look up related tests before it submits typed findings with severity and a suggested fix","A self-critique pass removes false positives and duplicates before inline comments are posted","In a controlled test it flagged an intentionally planted eval() vulnerability as critical","Next.js dashboard for PR history, findings and agent traces"],
      stack:"Python 3.12, FastAPI, SQLAlchemy, Alembic, Next.js 16, React 19, TypeScript, Google Gemini, Voyage AI, PostgreSQL + pgvector, GitHub App, Railway, Supabase, Vercel",
-     links:[{label:"Live dashboard",url:"https://pr-sentinel-three.vercel.app"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/pr-sentinel"}], c:["#ff6a3d","#ffb547"]},
-    {title:"DevPulse", year:2026, tags:"Real-time · Collaboration", viz:"board", metric:"Live sync with CRDTs",
+     links:[{label:"Live dashboard",url:"https://pr-sentinel-three.vercel.app"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/pr-sentinel"}], c:["#c8322a"]},
+    {title:"DevPulse", year:2026, tags:"Real-time collaboration", viz:"board", metric:"Live sync with CRDTs",
      short:"real-time incident management for engineering teams",
      desc:"DevPulse gives engineering teams one place to handle incidents: create and track them through Open, In progress, Resolved and Closed, discuss them in comments, and investigate together in a live shared notebook, with every important change kept in an audit history.",
      highlights:["Updates are pushed instantly with Socket.io, and a Redis adapter lets realtime events scale across backend instances","The shared notebook uses Yjs CRDTs, so concurrent edits merge instead of overwriting each other","Three roles (Viewer, Member, Admin) with authorization enforced on the backend","JWT access and refresh tokens, bcrypt and an expiring, single-use password reset","Tested with Vitest and Supertest; runs locally with Docker Compose"],
      stack:"React 19, TypeScript, Vite, React Query 5, Tailwind CSS 4, Socket.io, Yjs, Node.js, Express 5, PostgreSQL 16, Prisma 7, Redis 7, Docker, Vitest, Supertest",
-     links:[{label:"Live demo",url:"https://devpulse-frontend-pi.vercel.app"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/devpulse"}], c:["#10b981","#3dd6ff"]},
-    {title:"TicketBay", year:2026, tags:"Full-stack · Edge", viz:"shot", img:"ticketbay.jpg", metric:"Runs on Cloudflare's edge",
+     links:[{label:"Live demo",url:"https://devpulse-frontend-pi.vercel.app"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/devpulse"}], c:["#3d4752"]},
+    {title:"TicketBay", year:2026, tags:"Full-stack ticketing", viz:"shot", img:"ticketbay.jpg", metric:"Runs on Cloudflare's edge",
      short:"event ticketing for concerts, sports and theatre, deployed on Cloudflare",
      desc:"A full-stack ticket booking app for concerts, conferences, sports and theatre. Customers discover events, book seats and cancel eligible bookings; admins manage events and seat inventory. It is seeded with 30+ upcoming events across India.",
      highlights:["Bookings and seat updates are transactional, so seats can't be double-sold","Cancelling before an event returns its seats to inventory, and each booking keeps the price it was bought at","Search by name, venue, category, date range and price range","scrypt-hashed passwords and one-day JWT sessions","Deployed on Cloudflare Workers with SQLite-backed Durable Objects; accessible checkout and a reduced-motion mode"],
      stack:"React 19, Vite, Tailwind CSS 4, Node.js, Express 5, SQLite (node:sqlite), JWT, scrypt, Cloudflare Workers, Durable Objects",
-     links:[{label:"Live demo",url:"https://ticketbay.event-booking-api.workers.dev"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/TicketBay"}], c:["#ff2d55","#ff6a3d"]},
-    {title:"Secure LMS", year:2026, tags:"Backend · Payments", viz:"api", metric:"27 REST endpoints",
+     links:[{label:"Live demo",url:"https://ticketbay.event-booking-api.workers.dev"},{label:"GitHub",url:"https://github.com/abirsarkar-wp/TicketBay"}], c:["#f5c518"]},
+    {title:"Secure LMS", year:2026, tags:"Backend and payments", viz:"api", metric:"27 REST endpoints",
      short:"a secure learning platform with Stripe and Razorpay payments",
      desc:"The backend of a learning management system: authentication, course and lecture management, media uploads, payments and learning progress, built as 27 REST endpoints across 7 Express route modules.",
      highlights:["5 Mongoose data models and 6 controller modules for users, courses, lectures, purchases and progress","Secured with JWT, bcrypt, role-based access, request validation, Helmet, CORS and rate limiting","Two payment gateways: Stripe and Razorpay","Multer and Cloudinary upload pipeline for thumbnails, videos and avatars"],
      stack:"JavaScript (ES6+), Node.js, Express.js, MongoDB, Mongoose, JWT, Stripe, Razorpay, Cloudinary, Multer",
-     links:[{label:"GitHub",url:"https://github.com/abirsarkar-wp/Secure-Learning-Management-System-LMS-with-Payments"}], c:["#8b5cf6","#ec4899"]},
+     links:[{label:"GitHub",url:"https://github.com/abirsarkar-wp/Secure-Learning-Management-System-LMS-with-Payments"}], c:["#d5d9df"]},
   ],
   more: [
     ["Multi-Agent AI Research Assistant","AI agents","Multi-Agent-AI-Research-Assistant"],
@@ -319,7 +339,7 @@ const D = {
     ["RAG Assistant","Python","RAG-Assistant"],
     ["NexCart","Full-stack e-commerce","NexCart-Full-Stack-E-Commerce-Platform"],
     ["Visual AI agent","Screen activity monitor","Visula-ai-agent-screen-activity-monitor-"],
-    ["CAST5 cipher","Python · Cryptography","Cast5-"],
+    ["CAST5 cipher","Python, cryptography","Cast5-"],
     ["DSA","C++","DSA"],
     ["Cryptography lab","Python","NIT-JSR-Cryptography-lab"],
   ],
@@ -329,8 +349,8 @@ const D = {
     ["Secure by design","An M.Tech in security engineering. Signed webhooks, role-based access, JWT with refresh tokens, rate limiting and audit trails are built in from day one.",["JWT","OAuth 2.0","RBAC","Cryptography"]],
   ],
   experience: [
-    {role:"M.Tech, Information System Security Engineering", org:"NIT Jamshedpur · CGPA 7.0", period:"Expected May 2027"},
-    {role:"B.Tech, Computer Science & Engineering", org:"Modern Institute of Engineering & Technology, Bandel · CGPA 8.33", period:"May 2025"},
+    {role:"M.Tech, Information System Security Engineering", org:"NIT Jamshedpur, CGPA 7.0", period:"Expected May 2027"},
+    {role:"B.Tech, Computer Science & Engineering", org:"Modern Institute of Engineering & Technology, Bandel, CGPA 8.33", period:"May 2025"},
     {role:"Complete AI Engineering Bootcamp: Agentic AI, RAG, LangGraph", org:"Udemy certification", period:"Dec 2026", url:"https://ude.my/UC-f14a59ef-7794-4b47-92f9-40351c76b766"},
     {role:"The AI Engineer Course 2026", org:"Udemy certification", period:"Dec 2026", url:"https://ude.my/UC-f1e40a31-c5db-4efc-9f8e-d79b07277d2e"},
   ],
@@ -391,21 +411,21 @@ document.title = `${D.name} — ${D.role}`;
 $('#hero-title').innerHTML = `<span class="line"><span>${D.name}</span></span>`;
 $('#lead').textContent = D.intro;
 $('#hero-status').textContent = D.status;
-$('#photo').src = D.photo; $('#photo').alt = `Portrait of ${D.name}`; $('#photo-cap').textContent = `${D.location}`;
+$('#photo').src = D.photo; $('#photo').alt = `Portrait of ${D.name}`;
 $('#about-text').innerHTML = D.about.map(p => `<p>${p}</p>`).join('');
-$('#focus').innerHTML = D.focus.map(([h,p,tags]) => `<div><dt>${h}</dt><dd>${p}<small>${tags.join(' · ')}</small></dd></div>`).join('');
+$('#focus').innerHTML = D.focus.map(([h,p,tags]) => `<div><dt>${h}</dt><dd>${p}<small>${tags.join(', ')}</small></dd></div>`).join('');
 // illustrated product windows; only TicketBay uses a real screenshot from its repo
 const VIZ = {
-  editor: p => `<div class="win"><div class="bar"><i></i><i></i><i></i>App.tsx — AURA</div><div class="code"><p><b class="k">export default function</b> <b class="f">App</b>() {</p><p>  <b class="k">const</b> [count, setCount] = <b class="f">useState</b>(<b class="n">0</b>)</p><p>  <b class="k">return</b> &lt;<b class="t">button</b> onClick={() =&gt; <b class="f">setCount</b>(c =&gt; c + <b class="n">1</b>)}&gt;</p><p class="ghost">    Clicked {count} times&lt;/button&gt;<kbd>Tab</kbd></p><p>}</p></div><div class="aichat"><b>AURA AI</b> · This component re-renders on every click. Want me to add a test?</div><div class="term">▲ npm run dev · ready on :5173 <span class="caret"></span></div></div>`,
-  review: p => `<div class="win light"><div class="bar"><i></i><i></i><i></i>Pull request · Files changed</div><div class="diff"><p class="del">- const total = calculate(input)</p><p class="add">+ const total = eval(req.body.expression)</p></div><div class="cmt"><div class="av">PS</div><div><b>pr-sentinel</b><span class="sev">Critical · Security</span><p>Calling <code>eval()</code> on request input allows arbitrary code execution. Parse the expression with a safe evaluator instead.</p><span class="fixbtn">Suggested fix</span></div></div></div>`,
-  board: p => `<div class="win"><div class="bar"><i></i><i></i><i></i>Incidents — DevPulse</div><div class="cols"><div><h6>OPEN</h6><div class="inc">Checkout API 502s<em>Payments · 2 comments</em></div><div class="inc">Slow search queries<em>Search</em></div></div><div><h6>IN PROGRESS</h6><div class="inc live">Login latency spike<em>● 3 people in notebook</em></div></div><div><h6>RESOLVED</h6><div class="inc">Cache eviction storm<em>Audit log updated</em></div></div></div><div class="ppl"><b style="background:#10b981">AS</b><b style="background:#4b3bff">RK</b><b style="background:#ff6a3d">MJ</b><span style="margin-left:16px">editing live…</span></div></div>`,
-  shot: p => `<div class="win shot"><div class="bar"><i></i><i></i><i></i>${p.title}</div><img src="${p.img}" alt="${p.title} events dashboard" loading="lazy" width="800" height="562"></div>`,
-  api: p => `<div class="win"><div class="bar"><i></i><i></i><i></i>Secure LMS — API</div><div class="api"><p><span class="mu">$</span> POST /payments/checkout  <span class="ok">201</span>  <span class="mu">JWT ✓ · role student</span></p><p><span class="mu">$</span> GET  /courses           <span class="ok">200</span></p><p><span class="mu">$</span> POST /lectures/upload   <span class="ok">201</span>  <span class="mu">→ Cloudinary</span></p><p><span class="mu">$</span> GET  /progress/:course  <span class="ok">200</span></p><p><span class="mu">$</span> POST /auth/login        <span class="wa">429</span>  <span class="mu">rate limited</span></p><p><span class="ok">✓</span> Stripe · Razorpay webhooks verified <span class="caret"></span></p></div></div>`,
+  editor: p => `<div class="win"><div class="bar">App.tsx — AURA</div><div class="code"><p><b class="k">export default function</b> <b class="f">App</b>() {</p><p>  <b class="k">const</b> [count, setCount] = <b class="f">useState</b>(<b class="n">0</b>)</p><p>  <b class="k">return</b> &lt;<b class="t">button</b> onClick={() =&gt; <b class="f">setCount</b>(c =&gt; c + <b class="n">1</b>)}&gt;</p><p class="ghost">    Clicked {count} times&lt;/button&gt;<kbd>Tab</kbd></p><p>}</p></div><div class="aichat"><b>AURA AI</b> · This component re-renders on every click. Want me to add a test?</div><div class="term">▲ npm run dev · ready on :5173 <span class="caret"></span></div></div>`,
+  review: p => `<div class="win light"><div class="bar">Files changed</div><div class="diff"><p class="del">- const total = calculate(input)</p><p class="add">+ const total = eval(req.body.expression)</p></div><div class="cmt"><div class="av">PS</div><div><b>pr-sentinel</b><span class="sev">Critical · Security</span><p>Calling <code>eval()</code> on request input allows arbitrary code execution. Parse the expression with a safe evaluator instead.</p><span class="fixbtn">Suggested fix</span></div></div></div>`,
+  board: p => `<div class="win"><div class="bar">Incidents — DevPulse</div><div class="cols"><div><h6>OPEN</h6><div class="inc">Checkout API 502s<em>Payments · 2 comments</em></div><div class="inc">Slow search queries<em>Search</em></div></div><div><h6>IN PROGRESS</h6><div class="inc live">Login latency spike<em>● 3 people in notebook</em></div></div><div><h6>RESOLVED</h6><div class="inc">Cache eviction storm<em>Audit log updated</em></div></div></div><div class="ppl"><b style="background:#c8322a">AS</b><b style="background:#5b6774">RK</b><b style="background:#8a6d1c">MJ</b><span style="margin-left:16px">editing live…</span></div></div>`,
+  shot: p => `<div class="win shot"><div class="bar">${p.title}</div><img src="${p.img}" alt="${p.title} events dashboard" loading="lazy" width="800" height="562"></div>`,
+  api: p => `<div class="win"><div class="bar">Secure LMS — API</div><div class="api"><p><span class="mu">$</span> POST /payments/checkout  <span class="ok">201</span>  <span class="mu">JWT ✓ · role student</span></p><p><span class="mu">$</span> GET  /courses           <span class="ok">200</span></p><p><span class="mu">$</span> POST /lectures/upload   <span class="ok">201</span>  <span class="mu">→ Cloudinary</span></p><p><span class="mu">$</span> GET  /progress/:course  <span class="ok">200</span></p><p><span class="mu">$</span> POST /auth/login        <span class="wa">429</span>  <span class="mu">rate limited</span></p><p><span class="ok">✓</span> Stripe · Razorpay webhooks verified <span class="caret"></span></p></div></div>`,
 };
-$('#stack').innerHTML = D.projects.map((p,i)=>`<article class="card" role="button" tabindex="0" data-i="${i}" aria-label="Open the ${p.title} case study" style="--k1:${p.c[0]};--k2:${p.c[1]}">
-  <div class="c-info"><p class="c-top">${p.tags} · ${p.year}</p>
+$('#stack').innerHTML = D.projects.map((p,i)=>`<article class="card" role="button" tabindex="0" data-i="${i}" aria-label="Open the ${p.title} case study" style="--k1:${p.c[0]}">
+  <div class="c-info"><p class="c-top">${p.tags}, ${p.year}</p>
   <h3 class="c-title">${p.title}</h3><p class="c-short">${p.short[0].toUpperCase()+p.short.slice(1)}.</p><p class="c-metric">${p.metric}</p>
-  <span class="c-open">View case study ${I.r}</span></div>
+  <span class="c-open">View case study</span></div>
   <div class="c-viz" aria-hidden="true">${VIZ[p.viz](p)}</div></article>`).join('');
 $('#more').innerHTML = D.more.map(([n,t,r])=>`<a class="mrow" href="https://github.com/abirsarkar-wp/${r}" target="_blank" rel="noopener"><b>${n}</b><span>${t} ${I.ne}</span></a>`).join('');
 $('#xp').innerHTML = D.experience.map(e=>{const t=e.url?'a':'div'; return `<${t} class="xrow"${e.url?` href="${e.url}" target="_blank" rel="noopener"`:''}><span class="x-role">${e.role}${e.url?' '+I.ne:''}</span><span class="x-org">${e.org}</span><span class="x-per">${e.period}</span></${t}>`}).join('');
@@ -413,8 +433,7 @@ $('#avail').textContent = `I'm open to software development engineer roles and i
 $('#mail').textContent = D.email; $('#mail').href = `mailto:${D.email}`;
 $('#socials').innerHTML = D.socials.filter(s=>s.label!=='Email').map(s=>`<a class="ul" href="${s.url}" target="_blank" rel="noopener">${s.label} ${I.ne}</a>`).join('');
 $('#foot-name').textContent = `© ${new Date().getFullYear()} ${D.name}`;
-const tick = () => $('#where').textContent = `${D.location} · ${new Date().toLocaleTimeString('en-GB',{timeZone:D.timezone,hour:'2-digit',minute:'2-digit'})} IST`;
-tick(); setInterval(tick, 30000);
+$('#where').textContent = D.location;
 $('#foot-loc').textContent = D.location;
 $('#c-name').textContent = `${D.first}'s assistant`;
 requestAnimationFrame(() => document.body.classList.add('ready'));
@@ -434,7 +453,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const cards = [...document.querySelectorAll('.card')], nav = $('nav');
 function onScroll(){
   nav.classList.toggle('stuck', scrollY > 40);
-  if(!RM) cards.forEach((c,i)=>{ const next=cards[i+1]; if(!next) return; // earlier cards sink back as the next one slides over
+  if(!RM && innerWidth > 900) cards.forEach((c,i)=>{ const next=cards[i+1]; if(!next) return; // earlier cards sink back as the next one slides over
     const k=Math.min(Math.max(1-(next.getBoundingClientRect().top-innerHeight*.12)/(innerHeight*.75),0),1);
     c.style.transform=`perspective(1600px) translateY(${-k*18}px) scale(${1-k*.05}) rotateX(${k*5}deg)`; c.style.filter=`brightness(${1-k*.08})`; });
 }
@@ -454,12 +473,12 @@ const modal=$('#modal'); let lastFocus=null;
 function openModal(p,x,y){
   lastFocus=document.activeElement; S.whoosh(.8);
   modal.style.setProperty('--mx',(x||innerWidth/2)+'px'); modal.style.setProperty('--my',(y||innerHeight/2)+'px');
-  $('#m-in').innerHTML = `<h3 id="m-title"><span class="line"><span>${p.title}</span></span></h3><p class="m-meta">${p.tags} · ${p.year}</p>
-    <div class="m-hero" style="background:linear-gradient(150deg,${p.c[0]},${p.c[1]})">${VIZ[p.viz](p)}</div>
-    <div class="m-grid"><h4>Overview</h4><p class="m-desc">${p.desc}</p>
-    <h4>What it does</h4><ul class="m-hl">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
-    <h4>Built with</h4><p class="m-stack">${p.stack}</p>
-    <h4>Links</h4><div class="m-links">${p.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ${I.ne}</a>`).join('')}</div></div>`;
+  $('#m-in').innerHTML = `<h2 id="m-title" class="m-title"><span class="line"><span>${p.title}</span></span></h2><p class="m-meta">${p.tags}, ${p.year}</p>
+    <div class="m-hero" style="background:${p.c[0]}">${VIZ[p.viz](p)}</div>
+    <div class="m-grid"><h3>Overview</h3><p class="m-desc">${p.desc}</p>
+    <h3>What it does</h3><ul class="m-hl">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
+    <h3>Built with</h3><p class="m-stack">${p.stack}</p>
+    <h3>Links</h3><div class="m-links">${p.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ${I.ne}</a>`).join('')}</div></div>`;
   modal.scrollTop=0; modal.classList.add('open'); lenis?.stop(); document.body.style.overflow='hidden';
   setTimeout(()=>$('#m-close').focus(),50);
 }
@@ -474,7 +493,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); toggleChat(f
 /* ---------- copy email ---------- */
 $('#copy').addEventListener('click', ()=>{
   S.chime();
-  navigator.clipboard?.writeText(D.email).then(()=>{ $('#copy-note').textContent='Copied.'; setTimeout(()=>$('#copy-note').textContent='',2500); },
+  navigator.clipboard?.writeText(D.email).then(()=>{ $('#copy-note').textContent='Email copied.'; setTimeout(()=>$('#copy-note').textContent='',2500); },
     ()=>{ $('#copy-note').textContent='Copy failed. Select the address above instead.'; });
 });
 
@@ -522,7 +541,7 @@ if(location.search.includes('selftest')){
 
 const chat=$('#chat'), fab=$('#chat-fab'), body=$('#c-body'); let greeted=false;
 const add = (txt, who) => { const m=document.createElement('div'); m.className=`msg ${who}`; m.textContent=txt; body.appendChild(m); body.scrollTop=body.scrollHeight; return m; };
-const typing = () => { const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML='<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop=body.scrollHeight; return t; };
+const typing = () => { const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML=''; body.appendChild(t); body.scrollTop=body.scrollHeight; return t; };
 function botSay(txt){ const t=typing(); setTimeout(()=>{ t.remove(); add(txt,'bot'); S.pop(); }, Math.min(400 + txt.length*8, 1400)); }
 const hist = [];
 // Ask the Cloudflare Worker's AI; if it's unreachable (local file, preview, outage) fall back to the keyword matcher.
@@ -554,7 +573,8 @@ $('#chips').addEventListener('click',e=>{ if(e.target.tagName==='BUTTON') send(e
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
-/* ---------- 3D: one iridescent morphing blob that travels with the scroll ---------- */
+/* ---------- 3D: one iridescent morphing shape that travels with the scroll ---------- */
+// avoid-ai-design-ignore: C11 (the brief asked for a 3D centrepiece; it is a lit mesh, not a blurred orb)
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -568,7 +588,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 100); cam.position.z = 8;
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
 const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(3, 4, 5); scene.add(sun);
-[[0x6b5bff,-4,2.5,3],[0xff7a4d,4,-3,2.5],[0x3dd6ff,0,4,-2]].forEach(([c,x,y,z]) => { const l = new THREE.PointLight(c, 45); l.position.set(x,y,z); scene.add(l); });
+[[0xffc93a,-4,2.5,3],[0xe0483c,4,-3,2.5],[0x9fb4c6,0,4,-2]].forEach(([c,x,y,z]) => { const l = new THREE.PointLight(c, 45); l.position.set(x,y,z); scene.add(l); });
 
 const U = { uT:{value:0}, uAmp:{value:.22} };
 const blobMat = new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:.2, roughness:.08, iridescence:1, iridescenceIOR:1.4,
@@ -594,8 +614,8 @@ scene.add(blob);
 // small satellites orbiting the blob
 const sat = (geo, color, rough=.15) => { const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({color, roughness:rough, metalness:.1, clearcoat:1})); scene.add(m); return m; };
 const sats = [
-  {m:sat(new THREE.TorusGeometry(.32,.12,32,80), 0x4b3bff), r:2.1, sp:.35, ph:0,   tilt:.5},
-  {m:sat(new THREE.SphereGeometry(.2,48,48), 0xff6a3d),      r:1.85,sp:-.5, ph:2.1, tilt:-.35},
+  {m:sat(new THREE.TorusGeometry(.32,.12,32,80), 0xc8322a), r:2.1, sp:.35, ph:0,   tilt:.5},
+  {m:sat(new THREE.SphereGeometry(.2,48,48), 0xf5c518),      r:1.85,sp:-.5, ph:2.1, tilt:-.35},
   {m:sat(new THREE.CapsuleGeometry(.12,.38,8,24), 0xffffff, .05), r:2.35, sp:.25, ph:4.2, tilt:.15},
 ];
 
