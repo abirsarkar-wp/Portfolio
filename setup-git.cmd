@@ -8,6 +8,8 @@ git remote add origin https://github.com/abirsarkar-wp/Portfolio.git || goto :fa
 git fetch origin || goto :fail
 rem mixed reset only moves git's pointer to GitHub's main; your files stay as they are
 git reset --mixed origin/main || goto :fail
+rem the copy Claude made of these two images carries extra metadata; take GitHub's originals
+git checkout -- public/abir.jpg public/ticketbay.jpg || goto :fail
 git branch --set-upstream-to=origin/main main || goto :fail
 echo.
 echo Linked to GitHub. Differences from GitHub, if any:
