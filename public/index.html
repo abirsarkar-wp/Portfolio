@@ -472,44 +472,89 @@ const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
 
-/* ---------- sound: synthesized with WebAudio, off by default ---------- */
+/* ---------- sound: one synthesized family, off by default ----------
+   Rules: few, distinct sounds; pitch up = open/success, down = close/problem; nothing on scroll or typing;
+   hover only with a mouse, once per entry and throttled; every call is a silent no-op if audio fails. */
+const NOTE = f => 440 * Math.pow(2, (f - 69) / 12);          // MIDI note to Hz
+const KEY = [72, 74, 76, 79, 81];                              // C major pentatonic, C5 D5 E5 G5 A5
 const S = {
-  on:false, ctx:null, amb:null,
-  init(){ if(this.ctx) return; this.ctx = new (window.AudioContext||window.webkitAudioContext)(); this.out = this.ctx.createGain(); this.out.gain.value = .7; this.out.connect(this.ctx.destination); },
-  tone(f, d=.08, type='sine', g=.05, f2){
-    if(!this.on) return; const c=this.ctx, t=c.currentTime, o=c.createOscillator(), a=c.createGain();
-    o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
-    a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.006); a.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o.connect(a).connect(this.out); o.start(t); o.stop(t+d+.05);
+  on:false, ctx:null, amb:null, last:{},
+  init(){
+    if(this.ctx) return;
+    const c = this.ctx = new (window.AudioContext||window.webkitAudioContext)();
+    this.out = c.createGain(); this.out.gain.value = 3.2;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;  // keeps stacked sounds from clipping
+    const warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 7000;     // softer on headphones
+    this.out.connect(warm).connect(comp).connect(c.destination);
   },
-  whoosh(d=.7){
-    if(!this.on) return; const c=this.ctx, t=c.currentTime, b=c.createBuffer(1,c.sampleRate*d,c.sampleRate), x=b.getChannelData(0);
-    for(let i=0;i<x.length;i++) x[i]=Math.random()*2-1;
-    const s=c.createBufferSource(), f=c.createBiquadFilter(), a=c.createGain(); s.buffer=b; f.type='bandpass'; f.Q.value=1.2;
-    f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3000,t+d*.5); f.frequency.exponentialRampToValueAtTime(400,t+d);
-    a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(.12,t+d*.4); a.gain.linearRampToValueAtTime(0,t+d);
-    s.connect(f).connect(a).connect(this.out); s.start(t);
+  ok(name, gap = 0){                                           // sound is on and this sound isn't repeating too fast
+    if(!this.on || !this.ctx) return false;
+    const now = performance.now(); if(now - (this.last[name] || 0) < gap) return false;
+    this.last[name] = now; return true;
   },
-  hover(){ this.tone(2400,.035,'sine',.018) },
-  click(){ this.tone(520,.14,'triangle',.07,1100) },
-  pop(){ this.tone(880,.07,'sine',.04,1320) },
-  chime(){ this.tone(659,.4,'sine',.05); setTimeout(()=>this.tone(988,.5,'sine',.04),90) },
+  tone({f, f2, d = .12, type = 'sine', g = .05, at = 0, a = .006}){
+    try{
+      const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(this.out); o.start(t); o.stop(t + d + .05);
+    }catch{}
+  },
+  bell(f, g = .04, at = 0, d = .5){ this.tone({f, d, g, at}); this.tone({f: f*2.01, d: d*.6, g: g*.35, at}); },  // sine + bright partial
+  noise({d = .03, f = 4000, q = 1, g = .05, type = 'bandpass', f2, at = 0}){
+    try{
+      const c = this.ctx, t = c.currentTime + at, b = c.createBuffer(1, Math.ceil(c.sampleRate*d), c.sampleRate), x = b.getChannelData(0);
+      for(let i=0;i<x.length;i++) x[i] = Math.random()*2-1;
+      const src = c.createBufferSource(), fl = c.createBiquadFilter(), v = c.createGain(); src.buffer = b;
+      fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); if(f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d);
+      v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + Math.min(.01, d/4)); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      src.connect(fl).connect(v).connect(this.out); src.start(t);
+    }catch{}
+  },
+  // --- the palette ---
+  hover(){ if(this.ok('hover', 70)) this.noise({d:.03, f:4800, q:2.2, g:.05}); },
+  note(i){ if(this.ok('note', 90)) this.bell(NOTE(KEY[i % KEY.length]), .045, 0, .45); },        // each project has its own note
+  tap(){ if(this.ok('tap', 40)){ this.noise({d:.035, f:2400, q:1.6, g:.08}); this.tone({f:180, f2:120, d:.07, g:.07}); } },
+  open(){ if(this.ok('open', 200)){ this.noise({d:.55, f:350, f2:2600, q:1.1, g:.09}); this.bell(NOTE(76), .035, .12); this.bell(NOTE(83), .03, .22); } },
+  close(){ if(this.ok('close', 200)){ this.noise({d:.45, f:2400, f2:300, q:1.1, g:.07}); this.tone({f:NOTE(79), f2:NOTE(72), d:.25, g:.03, at:.05}); } },
+  bubbleUp(){ if(this.ok('bubble', 150)) this.tone({f:380, f2:920, d:.12, g:.07}); },
+  bubbleDown(){ if(this.ok('bubble', 150)) this.tone({f:900, f2:360, d:.12, g:.065}); },
+  send(){ if(this.ok('send', 80)) this.tone({f:NOTE(79), f2:NOTE(91), d:.08, type:'triangle', g:.06}); },
+  receive(){ if(this.ok('receive', 120)){ this.bell(NOTE(83), .03); this.bell(NOTE(79), .028, .11); } },
+  error(){ if(this.ok('error', 300)){ this.tone({f:NOTE(57), d:.16, type:'triangle', g:.05}); this.tone({f:NOTE(53), d:.24, type:'triangle', g:.05, at:.14}); } },
+  success(){ if(this.ok('success', 300)){ this.bell(NOTE(84), .04); this.bell(NOTE(88), .04, .09); this.noise({d:.25, f:7000, q:.7, g:.012, type:'highpass', at:.09}); } },
+  intro(){ if(this.ok('intro', 1000)){ this.noise({d:.9, f:300, f2:2200, q:1, g:.08}); this.tone({f:NOTE(48), d:1.4, g:.06, a:.25}); this.tone({f:NOTE(55), d:1.2, g:.03, a:.3, at:.05}); } },
+  boing(){ if(this.ok('boing', 120)){ const f = NOTE(KEY[Math.floor(Math.random()*KEY.length)] - 12);
+    this.tone({f:f*2, f2:f, d:.32, g:.06}); this.tone({f:f*3, f2:f*1.5, d:.18, g:.015}); } },
+  startup(){ [72,76,79].forEach((n,i)=>this.bell(NOTE(n), .035, i*.08, .6)); },
+  shutdown(){ this.tone({f:NOTE(79), d:.15, g:.035}); this.tone({f:NOTE(72), d:.25, g:.03, at:.1}); },
   ambient(on){
-    const c=this.ctx;
-    if(on && !this.amb){
-      const g=c.createGain(), f=c.createBiquadFilter(), lfo=c.createOscillator(), lg=c.createGain();
-      f.type='lowpass'; f.frequency.value=420; lfo.frequency.value=.07; lg.gain.value=260; lfo.connect(lg).connect(f.frequency);
-      const os=[110,110.6,164.8,220.3].map(fr=>{const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=fr; o.connect(f); o.start(); return o;});
-      g.gain.setValueAtTime(0,c.currentTime); g.gain.linearRampToValueAtTime(.035,c.currentTime+2.5);
-      f.connect(g).connect(this.out); lfo.start(); this.amb={g,os:[...os,lfo]};
-    } else if(!on && this.amb){
-      const {g,os}=this.amb; g.gain.linearRampToValueAtTime(0,c.currentTime+.6); os.forEach(o=>o.stop(c.currentTime+.7)); this.amb=null;
-    }
+    try{
+      const c = this.ctx;
+      if(on && !this.amb){
+        const g = c.createGain(), f = c.createBiquadFilter(), lfo = c.createOscillator(), lg = c.createGain();
+        f.type = 'lowpass'; f.frequency.value = 380; lfo.frequency.value = .06; lg.gain.value = 200; lfo.connect(lg).connect(f.frequency);
+        const os = [NOTE(36), NOTE(36)+.4, NOTE(43), NOTE(48)].map(fr=>{ const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.connect(f); o.start(); return o; });
+        g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.022, c.currentTime + 3);
+        f.connect(g).connect(this.out); lfo.start(); this.amb = {g, os:[...os, lfo]};
+      } else if(!on && this.amb){
+        const {g, os} = this.amb; g.gain.setTargetAtTime(.0001, c.currentTime, .2); os.forEach(o=>o.stop(c.currentTime + 1)); this.amb = null;
+      }
+    }catch{}
   },
-  toggle(){ this.init(); this.ctx.resume(); this.on=!this.on; this.ambient(this.on); if(this.on) this.chime();
-    $('#snd').classList.toggle('on',this.on); $('#snd').setAttribute('aria-pressed',this.on); }
+  set(on){
+    try{ this.init(); this.ctx.resume(); }catch{ return; }
+    if(!on && this.on) this.shutdown();
+    this.on = on; this.ambient(on); if(on) this.startup();
+    try{ localStorage.setItem('sound', on ? '1' : '0'); }catch{}
+    $('#snd').classList.toggle('on', on); $('#snd').setAttribute('aria-pressed', on);
+  },
+  toggle(){ this.set(!this.on); }
 };
 $('#snd').addEventListener('click',()=>S.toggle());
+// a saved "on" choice resumes at the first click or key, since browsers only start audio after a gesture
+try{ if(localStorage.getItem('sound') === '1'){ const go = () => { if(!S.on) S.set(true); }; addEventListener('pointerdown', go, {once:true}); addEventListener('keydown', go, {once:true}); } }catch{}
+document.addEventListener('visibilitychange', () => { try{ if(S.ctx) document.hidden ? S.ctx.suspend() : S.on && S.ctx.resume(); }catch{} });
 
 /* ---------- render content from D ---------- */
 document.title = `${D.name} — ${D.role}`;
@@ -558,7 +603,7 @@ tick(); setInterval(tick,1000);
     const p = Math.min((now-start)/dur,1), e = 1-Math.pow(1-p,3);
     $('#ld-count').textContent = Math.round(e*100); $('#ld-bar').style.width = e*100+'%';
     if(p<1) return requestAnimationFrame(step);
-    $('#loader').classList.add('done'); S.whoosh(.9);
+    $('#loader').classList.add('done'); S.intro();
     setTimeout(()=>{ document.body.classList.remove('loading'); document.body.classList.add('ready'); }, 350);
   };
   requestAnimationFrame(step);
@@ -571,7 +616,7 @@ if(!RM && window.Lenis){
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
 }
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  const el = document.querySelector(a.getAttribute('href')); if(!el) return; e.preventDefault(); S.click();
+  const el = document.querySelector(a.getAttribute('href')); if(!el) return; e.preventDefault(); S.tap();
   lenis ? lenis.scrollTo(el,{duration:1.6,easing:t=>1-Math.pow(1-t,4)}) : el.scrollIntoView({behavior:'smooth'});
 }));
 
@@ -607,7 +652,7 @@ addEventListener('pointermove', e=>{ mx=e.clientX; my=e.clientY; cur.style.trans
 (function loop(){ rx+=(mx-rx)*.18; ry+=(my-ry)*.18; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
 document.addEventListener('pointerover', e=>{
   const t = e.target.closest('a,button,[data-cursor]'); if(!t || t.contains(e.relatedTarget)) return;
-  S.hover(); const label = t.dataset.cursor;
+  if(e.pointerType === 'mouse' && !t.classList.contains('card')) S.hover(); const label = t.dataset.cursor;
   ring.classList.add(label ? 'label' : 'hover'); ringLabel.textContent = label || '';
 });
 document.addEventListener('pointerout', e=>{
@@ -625,10 +670,12 @@ if(FINE && !RM) document.querySelectorAll('[data-tilt]').forEach(el=>{
   el.addEventListener('pointerleave', ()=>el.style.transform='');
 });
 
+document.addEventListener('click', e => { if(e.target.closest('a[target="_blank"], .chips button')) S.tap(); });
+
 /* ---------- project cards ---------- */
 cards.forEach(card=>{
   const p = D.projects[card.dataset.i];
-  card.addEventListener('pointerenter', ()=>tint=p.c[0]);
+  card.addEventListener('pointerenter', e=>{ tint=p.c[0]; if(e.pointerType === 'mouse') S.note(+card.dataset.i); });
   card.addEventListener('pointerleave', ()=>tint=null);
   card.addEventListener('click', e=>openModal(p, e.clientX, e.clientY));
   card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const r=card.getBoundingClientRect(); openModal(p, r.left+r.width/2, r.top+r.height/2); } });
@@ -637,7 +684,7 @@ cards.forEach(card=>{
 /* ---------- project modal (circle-reveal transition) ---------- */
 const modal=$('#modal'); let lastFocus=null;
 function openModal(p,x,y){
-  lastFocus=document.activeElement; S.whoosh(.8);
+  lastFocus=document.activeElement; S.open();
   modal.style.setProperty('--mx',(x||innerWidth/2)+'px'); modal.style.setProperty('--my',(y||innerHeight/2)+'px');
   $('#m-in').innerHTML = `<p class="eyebrow" style="color:#6b675f">${p.tags} — ${p.year}</p>
     <h2 id="m-title" class="m-title"><span class="line"><span>${p.title}</span></span></h2>
@@ -647,7 +694,7 @@ function openModal(p,x,y){
   setTimeout(()=>$('#m-close').focus(),50);
 }
 function closeModal(){
-  if(!modal.classList.contains('open')) return; S.whoosh(.6);
+  if(!modal.classList.contains('open')) return; S.close();
   modal.classList.add('closing'); modal.classList.remove('open'); lenis?.start(); document.body.style.overflow='';
   setTimeout(()=>modal.classList.remove('closing'),1000); lastFocus?.focus();
 }
@@ -656,7 +703,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); toggleChat(f
 
 /* ---------- copy email on CTA ---------- */
 $('#cta').addEventListener('click', e=>{
-  S.chime();
+  S.success();
   if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(D.email).then(()=>{ $('#copy-note').textContent=`${D.email} copied to clipboard ✦`; setTimeout(()=>location.href=`mailto:${D.email}`,700); }, ()=>location.href=`mailto:${D.email}`); }
 });
 
@@ -705,28 +752,30 @@ if(location.search.includes('selftest')){
 const chat=$('#chat'), fab=$('#chat-fab'), body=$('#c-body'); let greeted=false;
 const add = (txt, who) => { const m=document.createElement('div'); m.className=`msg ${who}`; m.textContent=txt; body.appendChild(m); body.scrollTop=body.scrollHeight; return m; };
 const typing = () => { const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML='<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop=body.scrollHeight; return t; };
-function botSay(txt){ const t=typing(); setTimeout(()=>{ t.remove(); add(txt,'bot'); S.pop(); }, Math.min(400 + txt.length*8, 1400)); }
+function botSay(txt){ const t=typing(); setTimeout(()=>{ t.remove(); add(txt,'bot'); S.receive(); }, Math.min(400 + txt.length*8, 1400)); }
 const hist = [];
 // Ask the Cloudflare Worker's AI; if it's unreachable (local file, preview, outage) fall back to the keyword matcher.
+let askFailed = false;
 async function ask(q){
+  askFailed = false;
   try {
     const r = await fetch('/api/chat', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({message:q, history:hist.slice(-6)})});
     const d = await r.json();
     if(d.reply) return d.reply;
-    if(r.status === 429) return d.error;
+    if(r.status === 429){ askFailed = true; return d.error; }
   } catch {}
   return reply(q);
 }
 async function send(q){
-  q=q.trim(); if(!q) return; add(q,'me'); S.click();
+  q=q.trim(); if(!q) return; add(q,'me'); S.send();
   const t=typing(), t0=performance.now(), a=await ask(q);
   hist.push({role:'user',content:q},{role:'assistant',content:a});
-  setTimeout(()=>{ t.remove(); add(a,'bot'); S.pop(); }, Math.max(0, 500-(performance.now()-t0)));
+  setTimeout(()=>{ t.remove(); add(a,'bot'); askFailed ? S.error() : S.receive(); }, Math.max(0, 500-(performance.now()-t0)));
 }
 function toggleChat(force){
   const open = force ?? !chat.classList.contains('open'); if(open === chat.classList.contains('open')) return;
   chat.classList.toggle('open',open); fab.classList.toggle('open',open); fab.setAttribute('aria-expanded',open);
-  fab.querySelector('.badge')?.remove(); S.whoosh(.45);
+  fab.querySelector('.badge')?.remove(); open ? S.bubbleUp() : S.bubbleDown();
   if(open){ if(!greeted){ greeted=true; botSay(`Hi! I'm ${D.first}'s assistant ✦\nAsk me about his projects, skills, education or how to reach him.`); } setTimeout(()=>$('#c-in').focus(),300); }
 }
 fab.addEventListener('click',()=>toggleChat());
@@ -809,7 +858,7 @@ let lastY = scrollY, vel = 0, intro = 0, pulse = 0, over = false, clock = 0, rot
 
 addEventListener('pointerdown', e => {
   if(!over || e.target.closest('a,button,input,.chat,.modal')) return;
-  pulse = 1; S.chime();
+  pulse = 1; S.boing();
 });
 
 function frame(now){
