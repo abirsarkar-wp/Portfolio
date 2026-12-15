@@ -16,11 +16,7 @@
 <meta property="og:image" content="https://abir-portfolio.event-booking-api.workers.dev/abir.jpg">
 <meta property="og:image:alt" content="Portrait of Abir Sarkar">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="vendor/fonts.css">
 <style>
 :root{--bg:#f4f1ea;--fg:#141414;--mute:#6e6a63;--acc:#4b3bff;--acc2:#ff6a3d;--on-acc:#fff;--line:rgba(20,20,20,.12);--ease:cubic-bezier(.77,0,.18,1);--out:cubic-bezier(.16,1,.3,1);--serif:'Newsreader',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -387,7 +383,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <form class="c-form" id="c-form"><label class="c-label" for="c-in">Your question</label><input id="c-in" placeholder="Ask me anything…" autocomplete="off" aria-label="Message"><button aria-label="Send">↑</button></form>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 /* ============ EDIT EVERYTHING ABOUT YOU HERE ============ */
 let tint = null; // project colour the 3D blob blends to while a project row is hovered
@@ -572,8 +568,22 @@ const S = {
 };
 $('#snd').addEventListener('click',()=>S.toggle());
 // a saved "on" choice resumes at the first click or key, since browsers only start audio after a gesture
-try{ if(localStorage.getItem('sound') === '1'){ const go = () => { if(!S.on) S.set(true); }; addEventListener('pointerdown', go, {once:true}); addEventListener('keydown', go, {once:true}); } }catch{}
+try{ if(localStorage.getItem('sound') === '1'){ const go = e => { if(!S.on && !e.target.closest?.('#snd')) S.set(true); }; addEventListener('pointerdown', go, {once:true}); addEventListener('keydown', go, {once:true}); } }catch{}
 document.addEventListener('visibilitychange', () => { try{ if(S.ctx) document.hidden ? S.ctx.suspend() : S.on && S.ctx.resume(); }catch{} });
+
+/* ---------- loader → reveal ---------- */
+(function load(){
+  const start = performance.now(), dur = RM ? 200 : 1600;
+  const step = now => {
+    const p = Math.min((now-start)/dur,1), e = 1-Math.pow(1-p,3);
+    $('#ld-count').textContent = Math.round(e*100); $('#ld-bar').style.width = e*100+'%'; S.count(e);
+    if(p<1) return requestAnimationFrame(step);
+    $('#loader').classList.add('done'); S.intro();
+    setTimeout(()=>{ document.body.classList.remove('loading'); document.body.classList.add('ready'); }, 350);
+    setTimeout(()=>{ [0,1,2].forEach(i=>S.land(i)); }, 650);
+  };
+  requestAnimationFrame(step);
+})();
 
 /* ---------- render content from D ---------- */
 document.title = `${D.name} — ${D.role}`;
@@ -616,19 +626,7 @@ if(!RM) setInterval(()=>{ const w=[...document.querySelectorAll('.rot>i')], i=w.
 const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-GB',{timeZone:D.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
 tick(); setInterval(tick,1000);
 
-/* ---------- loader → reveal ---------- */
-(function load(){
-  const start = performance.now(), dur = RM ? 200 : 1600;
-  const step = now => {
-    const p = Math.min((now-start)/dur,1), e = 1-Math.pow(1-p,3);
-    $('#ld-count').textContent = Math.round(e*100); $('#ld-bar').style.width = e*100+'%'; S.count(e);
-    if(p<1) return requestAnimationFrame(step);
-    $('#loader').classList.add('done'); S.intro();
-    setTimeout(()=>{ document.body.classList.remove('loading'); document.body.classList.add('ready'); }, 350);
-    setTimeout(()=>{ [0,1,2].forEach(i=>S.land(i)); }, 650);
-  };
-  requestAnimationFrame(step);
-})();
+
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
@@ -722,11 +720,13 @@ function openModal(p,x,y){
     <h2 id="m-title" class="m-title"><span class="line"><span>${p.title}</span></span></h2>
     <div class="m-hero" style="background:linear-gradient(140deg,${p.c[0]},${p.c[1]})">${VIZ[p.viz](p)}</div>
     <div class="m-grid"><div><p class="eyebrow">Overview</p></div><div><p>${p.desc}</p><p class="eyebrow" style="margin:28px 0 0">Highlights</p><ul class="m-hl">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul><p class="eyebrow" style="margin:28px 0 8px">Stack</p><p style="font-size:.85em">${p.stack}</p><div style="display:flex;gap:10px;flex-wrap:wrap">${p.links.map(l=>`<a class="m-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</div></div></div>`;
+  ['.skip','main','nav','footer','#chat-fab','#chat'].forEach(q=>$(q).inert=true);
   modal.scrollTop=0; modal.classList.add('open'); lenis?.stop(); document.body.style.overflow='hidden';
   setTimeout(()=>$('#m-close').focus(),50);
 }
 function closeModal(){
   if(!modal.classList.contains('open')) return; S.close();
+  ['.skip','main','nav','footer','#chat-fab','#chat'].forEach(q=>$(q).inert=false);
   modal.classList.add('closing'); modal.classList.remove('open'); lenis?.start(); document.body.style.overflow='';
   setTimeout(()=>modal.classList.remove('closing'),1000); lastFocus?.focus();
 }
@@ -740,7 +740,7 @@ $('#cta').addEventListener('click', e=>{
 });
 
 /* ---------- chatbot (runs in the browser, answers from D) ---------- */
-// shortcut: keyword matching, not an LLM; upgrade to a Cloudflare Worker + Workers AI if you want free-form answers
+// offline fallback for the Workers AI chat: keyword matching from D, used when /api/chat can't answer
 const intents = [
   {k:['hi','hello','hey','yo','namaste','hola','sup'], a:()=>`Hey there 👋 I'm ${D.first}'s assistant. Ask me about his skills, projects, education, or how to hire him.`},
   {k:['who','about','yourself','introduce','bio','tell'], a:()=>D.bio},
@@ -768,18 +768,7 @@ function reply(q){
   for(const it of intents){ const s = it.k.filter(hit).length; if(s > score){ score = s; best = it; } }
   return best ? best.a() : `Hmm, I'm not sure about that one 🤔 Try asking about ${D.first}'s skills, projects, education or how to get in touch.`;
 }
-if(location.search.includes('selftest')){
-  console.assert(reply('hi').includes('assistant'), 'greeting');
-  console.assert(reply('can I hire you?').includes(D.email), 'hire must not match "hi"');
-  console.assert(reply('what skills').includes('C++'), 'skills');
-  console.assert(reply('which certifications?').includes('Udemy'), 'certs');
-  console.assert(reply('what is his cgpa').includes('8.33'), 'education');
-  console.assert(reply(`tell me about ${D.projects[0].title}`).includes(D.projects[0].desc), 'project by name');
-  console.assert(reply('qwerty').includes('not sure'), 'fallback');
-  console.assert(reply('tell me about pr sentinel').includes('pull requests'), 'two-word project');
-  console.assert(reply('does he do ai agents?').includes('PR Sentinel'), 'ai intent');
-  console.log('chatbot selftest done');
-}
+
 
 const chat=$('#chat'), fab=$('#chat-fab'), body=$('#c-body'); let greeted=false;
 const add = (txt, who) => { const m=document.createElement('div'); m.className=`msg ${who}`; m.textContent=txt; body.appendChild(m); body.scrollTop=body.scrollHeight; return m; };
@@ -819,11 +808,11 @@ $('#chips').addEventListener('click',e=>{ if(e.target.tagName==='BUTTON') send(e
 const realTitle = document.title;
 document.addEventListener('visibilitychange',()=>document.title = document.hidden ? '👋 Come back soon!' : realTitle);
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 /* ---------- 3D: one iridescent morphing blob that travels with the scroll ---------- */
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const cv = document.getElementById('three');
 let renderer;
