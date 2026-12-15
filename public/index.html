@@ -526,6 +526,25 @@ const S = {
   intro(){ if(this.ok('intro', 1000)){ this.noise({d:.9, f:300, f2:2200, q:1, g:.08}); this.tone({f:NOTE(48), d:1.4, g:.06, a:.25}); this.tone({f:NOTE(55), d:1.2, g:.03, a:.3, at:.05}); } },
   boing(){ if(this.ok('boing', 120)){ const f = NOTE(KEY[Math.floor(Math.random()*KEY.length)] - 12);
     this.tone({f:f*2, f2:f, d:.32, g:.06}); this.tone({f:f*3, f2:f*1.5, d:.18, g:.015}); } },
+  // visual-effect layer: softer than the interaction sounds, always throttled
+  count(p){ if(this.ok('count', 120)) this.tone({f:NOTE(KEY[Math.min(4, Math.floor(p*5))] - 12 + (p > .99 ? 12 : 0)), d:.05, g:.025}); },
+  land(i){ if(!this.ok('land'+i)) return; this.tone({f:NOTE(KEY[i] - 24), f2:NOTE(KEY[i] - 24)*.9, d:.18, g:.05, at:i*.08}); this.bell(NOTE(KEY[i]), .025, i*.08 + .02, .35); },
+  flip(){ if(this.ok('flip', 1500)){ this.noise({d:.09, f:3200, f2:1400, q:.9, g:.03}); this.tone({f:NOTE(84), f2:NOTE(86), d:.06, g:.012, at:.03}); } },
+  reveal(i){ if(this.ok('reveal', 220)){ this.noise({d:.42, f:220, f2:1400, q:.8, g:.035, type:'lowpass'}); this.bell(NOTE(KEY[i % 5] - 12), .022, .08, .5); } },
+  spark(p){ if(this.ok('spark', 75)) this.tone({f:NOTE(KEY[Math.floor(p*9) % 5] + 12*Math.floor(p*2)), d:.07, g:.016}); },
+  countTick(){ if(this.ok('countTick', 55)) this.noise({d:.012, f:6000, q:3, g:.03}); },
+  settle(){ if(this.ok('settle', 300)) this.bell(NOTE(79), .025, 0, .3); },
+  slide(down){ if(this.ok('slide', 160)){ this.tone({f:down ? 140 : 80, f2:down ? 80 : 140, d:.22, g:.06}); this.noise({d:.18, f:down ? 900 : 300, f2:down ? 300 : 900, q:.7, g:.025, type:'lowpass'}); } },
+  swish(){ if(this.ok('swish', 900)) this.noise({d:.14, f:1800, f2:900, q:.8, g:.018}); },
+  magnet(){ if(this.ok('magnet', 120)) this.tone({f:140, f2:230, d:.14, g:.045}); },
+  shimmer(){ if(this.ok('shimmer', 400)){ this.bell(NOTE(88), .018, 0, .5); this.bell(NOTE(91), .014, .06, .5); this.bell(NOTE(96), .01, .12, .4); } },
+  labelPop(){ if(this.ok('labelPop', 100)) this.tone({f:620, f2:940, d:.045, g:.03}); },
+  tape(stop){ if(this.ok('tape', 250)) this.tone({f:stop ? 320 : 90, f2:stop ? 90 : 320, d:.3, type:'sawtooth', g:.012}); },
+  travel(down){ if(this.ok('travel', 700)) this.noise({d:.7, f:down ? 500 : 180, f2:down ? 160 : 520, q:1.2, g:.04, type:'lowpass'}); },
+  suggest(){ if(this.ok('suggest', 2500)){ this.tone({f:NOTE(91), d:.04, g:.014}); this.tone({f:NOTE(95), d:.05, g:.012, at:.06}); } },
+  think(){ if(this.ok('think', 600)){ this.tone({f:NOTE(67), d:.2, g:.015, a:.06}); this.tone({f:NOTE(71), d:.2, g:.012, a:.06, at:.18}); } },
+  bottom(){ if(this.ok('bottom', 4000)) [60,67,72,76].forEach((n,i)=>this.bell(NOTE(n), .03, i*.07, .9)); },
+  motion(v){ try{ if(this.amb) this.amb.f.frequency.setTargetAtTime(380 + Math.min(Math.abs(v)*18, 1400), this.ctx.currentTime, .25); }catch{} },
   startup(){ [72,76,79].forEach((n,i)=>this.bell(NOTE(n), .035, i*.08, .6)); },
   shutdown(){ this.tone({f:NOTE(79), d:.15, g:.035}); this.tone({f:NOTE(72), d:.25, g:.03, at:.1}); },
   ambient(on){
@@ -536,7 +555,7 @@ const S = {
         f.type = 'lowpass'; f.frequency.value = 380; lfo.frequency.value = .06; lg.gain.value = 200; lfo.connect(lg).connect(f.frequency);
         const os = [NOTE(36), NOTE(36)+.4, NOTE(43), NOTE(48)].map(fr=>{ const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.connect(f); o.start(); return o; });
         g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.022, c.currentTime + 3);
-        f.connect(g).connect(this.out); lfo.start(); this.amb = {g, os:[...os, lfo]};
+        f.connect(g).connect(this.out); lfo.start(); this.amb = {g, f, os:[...os, lfo]};
       } else if(!on && this.amb){
         const {g, os} = this.amb; g.gain.setTargetAtTime(.0001, c.currentTime, .2); os.forEach(o=>o.stop(c.currentTime + 1)); this.amb = null;
       }
@@ -590,7 +609,8 @@ $('#foot-name').textContent = `© ${new Date().getFullYear()} ${D.name}`; $('#fo
 $('#c-name').textContent = `${D.first}'s assistant`;
 
 if(!RM) setInterval(()=>{ const w=[...document.querySelectorAll('.rot>i')], i=w.findIndex(x=>x.classList.contains('on'));
-  w.forEach(x=>x.classList.remove('out')); w[i].classList.replace('on','out'); w[(i+1)%w.length].classList.add('on'); }, 2600);
+  w.forEach(x=>x.classList.remove('out')); w[i].classList.replace('on','out'); w[(i+1)%w.length].classList.add('on');
+  if(scrollY < innerHeight*.7 && !document.hidden) S.flip(); }, 2600);
 
 /* ---------- clock ---------- */
 const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('en-GB',{timeZone:D.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -601,10 +621,11 @@ tick(); setInterval(tick,1000);
   const start = performance.now(), dur = RM ? 200 : 1600;
   const step = now => {
     const p = Math.min((now-start)/dur,1), e = 1-Math.pow(1-p,3);
-    $('#ld-count').textContent = Math.round(e*100); $('#ld-bar').style.width = e*100+'%';
+    $('#ld-count').textContent = Math.round(e*100); $('#ld-bar').style.width = e*100+'%'; S.count(e);
     if(p<1) return requestAnimationFrame(step);
     $('#loader').classList.add('done'); S.intro();
     setTimeout(()=>{ document.body.classList.remove('loading'); document.body.classList.add('ready'); }, 350);
+    setTimeout(()=>{ [0,1,2].forEach(i=>S.land(i)); }, 650);
   };
   requestAnimationFrame(step);
 })();
@@ -621,29 +642,38 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 }));
 
 /* ---------- reveals + counters ---------- */
+let revealN = 0;
 const io = new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  if(scrollY > 50) S.reveal(revealN++);
   e.target.querySelectorAll('.cnt').forEach(c=>{
     const n=+c.dataset.n, dp=(c.dataset.n.split('.')[1]||'').length, t0=performance.now();
-    const f=t=>{const p=Math.min((t-t0)/1400,1); c.textContent=((1-Math.pow(1-p,4))*n).toFixed(dp); if(p<1) requestAnimationFrame(f)}; requestAnimationFrame(f);
+    const f=t=>{const p=Math.min((t-t0)/1400,1); const v=((1-Math.pow(1-p,4))*n).toFixed(dp); if(v!==c.textContent) S.countTick(); c.textContent=v; if(p<1) requestAnimationFrame(f); else S.settle()}; requestAnimationFrame(f);
   });
 }),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* ---------- scroll-linked: progress, nav, about words ---------- */
 const cards = [...document.querySelectorAll('.card')], words = [...document.querySelectorAll('#about-text .w')], about = $('#about-text'), nav = $('nav'), prog = $('.progress');
-let lastY = 0;
+let lastY = 0, litN = 0; const sunk = [];
 function onScroll(){
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${max>0 ? y/max : 0})`;
-  nav.classList.toggle('hide', y > lastY && y > 200); lastY = y;
+  const hid = nav.classList.contains('hide'); nav.classList.toggle('hide', y > lastY && y > 200); if(hid !== nav.classList.contains('hide')) S.swish();
+  const down = y > lastY; lastY = y;
+  if(max > 0 && y >= max - 4) S.bottom();
   const r = about.getBoundingClientRect(), p = Math.min(Math.max((innerHeight*.8 - r.top)/(r.height + innerHeight*.25),0),1);
-  const lit = Math.round(p*words.length); words.forEach((w,i)=>w.classList.toggle('lit', i<lit));
+  const lit = Math.round(p*words.length); if(lit !== litN){ if(lit > 0 && lit < words.length) S.spark(lit/words.length); litN = lit; } words.forEach((w,i)=>w.classList.toggle('lit', i<lit));
   if(!RM && innerWidth > 900) cards.forEach((c,i)=>{ const next=cards[i+1]; if(!next) return; // earlier cards sink back as the next one slides over
     const k=Math.min(Math.max(1-(next.getBoundingClientRect().top-innerHeight*.11)/(innerHeight*.75),0),1);
-    c.style.transform=`perspective(1600px) translateY(${-k*24}px) scale(${1-k*.07}) rotateX(${k*7}deg)`; c.style.filter=`brightness(${1-k*.12})`; });
+    c.style.transform=`perspective(1600px) translateY(${-k*24}px) scale(${1-k*.07}) rotateX(${k*7}deg)`; c.style.filter=`brightness(${1-k*.12})`;
+    const isSunk = k > .5; if(sunk[i] !== undefined && sunk[i] !== isSunk) S.slide(isSunk); sunk[i] = isSunk; });
 }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const mq = $('.marquee'); mq.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') S.tape(true); }); mq.addEventListener('pointerleave', e=>{ if(e.pointerType==='mouse') S.tape(false); });
+// AURA's suggestion types in on a loop; blip only while it is on screen
+document.addEventListener('animationiteration', e=>{ if(e.target.classList?.contains('ghost')){ const r=e.target.getBoundingClientRect(); if(r.top < innerHeight && r.bottom > 0 && !$('#modal').classList.contains('open')) S.suggest(); } });
 
 /* ---------- cursor, magnetic, hover sounds ---------- */
 const cur=$('.cur'), ring=$('.cur-ring'), ringLabel=ring.querySelector('span');
@@ -652,7 +682,8 @@ addEventListener('pointermove', e=>{ mx=e.clientX; my=e.clientY; cur.style.trans
 (function loop(){ rx+=(mx-rx)*.18; ry+=(my-ry)*.18; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
 document.addEventListener('pointerover', e=>{
   const t = e.target.closest('a,button,[data-cursor]'); if(!t || t.contains(e.relatedTarget)) return;
-  if(e.pointerType === 'mouse' && !t.classList.contains('card')) S.hover(); const label = t.dataset.cursor;
+  if(e.pointerType === 'mouse' && !t.classList.contains('card')){ t.hasAttribute('data-magnetic') ? S.magnet() : S.hover(); } const label = t.dataset.cursor;
+  if(label && e.pointerType === 'mouse' && !t.classList.contains('card')) S.labelPop();
   ring.classList.add(label ? 'label' : 'hover'); ringLabel.textContent = label || '';
 });
 document.addEventListener('pointerout', e=>{
@@ -665,6 +696,7 @@ if(FINE && !RM) document.querySelectorAll('[data-magnetic]').forEach(el=>{
 });
 
 if(FINE && !RM) document.querySelectorAll('[data-tilt]').forEach(el=>{
+  el.addEventListener('pointerenter', ()=>S.shimmer());
   el.addEventListener('pointermove', e=>{ const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
     el.style.transform=`perspective(900px) rotateX(${-y*12}deg) rotateY(${x*14}deg) translateZ(12px)`; });
   el.addEventListener('pointerleave', ()=>el.style.transform='');
@@ -751,7 +783,7 @@ if(location.search.includes('selftest')){
 
 const chat=$('#chat'), fab=$('#chat-fab'), body=$('#c-body'); let greeted=false;
 const add = (txt, who) => { const m=document.createElement('div'); m.className=`msg ${who}`; m.textContent=txt; body.appendChild(m); body.scrollTop=body.scrollHeight; return m; };
-const typing = () => { const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML='<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop=body.scrollHeight; return t; };
+const typing = () => { S.think(); const t=document.createElement('div'); t.className='msg bot typing'; t.innerHTML='<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop=body.scrollHeight; return t; };
 function botSay(txt){ const t=typing(); setTimeout(()=>{ t.remove(); add(txt,'bot'); S.receive(); }, Math.min(400 + txt.length*8, 1400)); }
 const hist = [];
 // Ask the Cloudflare Worker's AI; if it's unreachable (local file, preview, outage) fall back to the keyword matcher.
@@ -843,9 +875,11 @@ function size(){ W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
   halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov/2)) * cam.position.z; halfW = halfH * cam.aspect; }
 size(); addEventListener('resize', size);
 
+let poseI = 0;
 function pose(){
   const y = scrollY + H*.5; let i = 0;
   while(i < K.length-1 && y > K[i+1].el.offsetTop) i++;
+  if(i !== poseI){ S.travel(i > poseI); poseI = i; }
   const a = K[i], b = K[Math.min(i+1, K.length-1)];
   let t = a === b ? 0 : (y - a.el.offsetTop) / (b.el.offsetTop - a.el.offsetTop);
   t = Math.min(Math.max(t, 0), 1); t = t*t*(3 - 2*t);
@@ -864,7 +898,7 @@ addEventListener('pointerdown', e => {
 function frame(now){
   const dt = Math.min((now - (clock || now)) / 1000, .05); clock = now;
   const p = pose();
-  vel += ((scrollY - lastY) - vel) * .1; lastY = scrollY;
+  vel += ((scrollY - lastY) - vel) * .1; lastY = scrollY; S.motion(vel);
   if(document.body.classList.contains('ready')) intro += (1 - intro) * .04;
   pulse *= .94;
 
