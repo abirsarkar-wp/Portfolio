@@ -24,6 +24,9 @@ test('answers skills, certifications, education and AI questions', () => {
 test('finds projects by name, including two-word names', () => {
   assert.ok(reply(`tell me about ${D.projects[0].title}`).includes(D.projects[0].desc));
   assert.ok(reply('tell me about pr sentinel').includes('pull requests'));
+  assert.ok(reply('tell me about sentinelai').includes('never authorize'));
+  assert.ok(reply('tell me about knowledgeos').includes('RAG'));
+  assert.ok(reply('realtime').includes('DevPulse'));
 });
 
 test('falls back when nothing matches', () => {
